@@ -1,4 +1,4 @@
 Welcome to the DoorDroid wiki!
 
-TODO: installation
-TODO: custom card 
+* [Installation](/rdehuyss/DoorDroid/wiki/DoorDroid-installation)
+* [Phones](/rdehuyss/DoorDroid/wiki/supported-phones)
