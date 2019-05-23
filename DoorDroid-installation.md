@@ -111,6 +111,39 @@ rtpend=10010
 ```
 
 # Android
-* Download and install the Android app
+* Download and install the Android app from the releases page of this repository
 * Follow the onboarding wizard
 * HINT: give your android phone a static ip-address, it will make things easier in the end
+* Once it is running, you can go to the url provided by DoorDroid (e.g. http://192.168.1.30:8060). There are several other urls's you can use:
+  * `/status` gives current status from the DoorDroid app
+  * `/call` calls the default user setup in DoorDroid
+  * `/camera/still` takes a still camera picture
+  * `/camera/feed` shows the video feed which can be embedded in HomeAssistant
+
+
+# HomeAssistant
+* Add the lovelace scripts found in the homeassistant folder of this repository
+* Add them to your lovelace custom resources:
+```
+resources:
+  - type: js
+    url: /local/doordroid/jssip-3.3.6.min.js
+  - type: module
+    url: /local/doordroid/doordroid-card.js?v=0.0.1
+  - type: js
+    url: /local/lovelace-browser-commander/browser-commander.js?v=0.0.1
+```
+* configure your DoorDroid card as follows:
+```
+  - cards:
+      - camera_entity: camera.doorbell_camera
+        sip_settings:
+          sip_password: test123
+          sip_server: 192.168.1.61
+          sip_username: '22'
+          sip_wss_url: 'wss://192.168.1.61:8089/ws'
+        title: null
+        type: 'custom:doordroid-card'
+    title: DoorDroid
+
+```
